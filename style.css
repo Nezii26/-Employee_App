@@ -1,123 +1,120 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     font-family: Arial, sans-serif;
     background: #f4f4f4;
 }
-/*login*/
+
+/* Login */
 .reg-html {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     background: #17243A;
-} 
+}
 
 .login {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 30px;
     min-height: 100vh;
-    
+    padding: 30px;
 }
+
+/* Employee Registration */
 .application-admin {
-    width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
+    width: 750px;
+    max-width: 100%;
     padding: 30px;
     background: white;
     border-radius: 12px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
-.application-admin input.text{
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    outline: none;
-}
+
 .application-admin h2 {
     text-align: center;
-    margin-bottom: 15px;
-}
-.application-admin input:focus {
-    border-color: #243b55;
+    color: #243b55;
+    margin-bottom: 20px;
 }
 
-.application-admin input[type="button"] {
-    background: #243b55;
-    border-radius: 5px;
-    color: white;
-    font-weight: bold;
-    transition: 0.3s;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-}
-
-.application-admin input[type="button"]:hover {
-    background: #7b8284;
-    color: #17243A;
-}
-
-
-.application {
-    width: 350px;
-    padding: 30px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-}
-.administer-login {
-    text-align: center;
-}
-
-.user-login {
-    text-align: center;
-}
-
-.application input[type="text"],
-.application input[type="password"] {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    outline: none;
-}
-
-.application input:focus {
-    border-color: #243b55;
-}
-
-.application input[type="button"] {
-    background: #243b55;
-    border-radius: 5px;
-    color: white;
-    font-weight: bold;
-    transition: 0.3s;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-}
-
-.application input[type="button"]:hover {
-    background: #7b8284;
-    color: #17243A;
-}
-
-.input-btn {
-    display: flex;
-    justify-content: center;
-}
-
+/* Input Layout */
 .input {
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    padding: 10px;
     gap: 20px;
-} 
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.input-txt {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+}
+
+.input-txt label {
+    font-weight: bold;
+    color: #333;
+}
+
+.input-txt input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.input-txt input:focus {
+    border-color: #243b55;
+}
+
+/* Button */
+.input-btn {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.input-btn input[type="button"] {
+    background: #243b55;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.input-btn input[type="button"]:hover {
+    background: #7b8284;
+    color: #17243A;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .application-admin {
+        padding: 20px;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    .login {
+        padding: 15px;
+    }
+}
