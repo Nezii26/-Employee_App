@@ -1,17 +1,16 @@
-function login(){
-    let userNameA = document.getElementById("a-username").value;
-    let passWordA = document.getElementById("a-password").value;
-    let userNameU = document.getElementById("a-username").value;
-    let passWordU = document.getElementById("a-password").value;
+function login() {
+    let userName = document.getElementById("username").value;
+    let passWord = document.getElementById("password").value;
 
-    if (userNameA === "Admin1" && passWordA === "1234admin*") {
+
+    if (userName === "Admin1" && passWord === "1234admin*") {
+        alert("Successfully login In Administer");
         window.location.assign("administer.html");
-    } else {
-        alert("Invalid Username or Password In Administer");
-    }
-    if (userNameU === "User1" && passWordU === "1234user*") {
+    } else if (userName === "User1" && passWord === "1234user*"){
+        alert("Successfully login In User");
         window.location.assign("user.html");
     } else {
         alert("Invalid Username or Password In Administer");
     }
+
 }
