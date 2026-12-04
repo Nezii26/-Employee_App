@@ -14,3 +14,8 @@ function login() {
     }
 
 }
+
+function employeeRegistation(){
+
+    
+}
