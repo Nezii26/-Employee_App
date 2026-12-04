@@ -5,12 +5,12 @@ function login(){
     let passWordU = document.getElementById("a-password").value;
 
     if (userNameA === "Admin1" && passWordA === "1234admin*") {
-        window.location.assign("home.html");
+        window.location.assign("administer.html");
     } else {
         alert("Invalid Username or Password In Administer");
     }
     if (userNameU === "User1" && passWordU === "1234user*") {
-        window.location.assign("home.html");
+        window.location.assign("user.html");
     } else {
         alert("Invalid Username or Password In Administer");
     }
