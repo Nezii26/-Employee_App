@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+/*login*/
+.reg-html {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #17243A;
+}
+
+.login {
+    width: 350px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.application {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.application input[type="text"],
+.application input[type="password"] {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.application input:focus {
+    border-color: #243b55;
+}
+
+.application input[type="button"] {
+    background: #243b55;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.application input[type="button"]:hover {
+    background: #FFAD42;
+    color: #17243A;
+}
+
+.input-btn {
+    display: flex;
+    justify-content: center;
+}
+
+.input {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+}
