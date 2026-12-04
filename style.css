@@ -14,20 +14,30 @@ body {
     justify-content: center;
     align-items: center;
     background: #17243A;
-}
+} 
 
 .login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    min-height: 100vh;
+    
+}
+
+.application {
     width: 350px;
     padding: 30px;
     background: white;
     border-radius: 12px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
+.administer-login {
+    text-align: center;
+}
 
-.application {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.user-login {
+    text-align: center;
 }
 
 .application input[type="text"],
@@ -54,7 +64,7 @@ body {
 }
 
 .application input[type="button"]:hover {
-    background: #FFAD42;
+    background: #7b8284;
     color: #17243A;
 }
 
@@ -68,4 +78,4 @@ body {
     flex-direction: column;
     padding: 20px;
     gap: 20px;
-}
+} 
