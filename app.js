@@ -178,7 +178,7 @@ function getDesignations() {
 //GetEmployeeByEmployeeId – Employee search karanawa
 
 async function getEmployee() {
-    const myEmployees = JSON.parse(localStorage.getItem("myEmployees")) || [];
+
     const myHeaders = new Headers();
     myHeaders.append("Accept", "application/json, text/plain, */*");
 
@@ -202,9 +202,13 @@ async function getEmployee() {
 
             table.innerHTML = "";
 
-            employeeData.forEach(employee => {
+            const myEmployees = JSON.parse(localStorage.getItem("myEmployees")) || [];
 
-                const isMyEmployee = myEmployees.includes(employee.employeeId);
+            const myEmployeeData = employeeData.filter(employee =>
+                myEmployees.includes(employee.employeeId)
+            );
+
+            myEmployeeData.forEach(employee => {
 
                 const row = `
                     <tr>
@@ -213,21 +217,20 @@ async function getEmployee() {
                         <td>${employee.deptName}</td>
                         <td>${employee.emailId}</td>
                         <td>${employee.contactNo}</td>
-
                         <td>${employee.role}</td>
 
                         <td>
-                            ${isMyEmployee ? `<button class="edit-btn" onclick="editEmployee(${employee.employeeId})">Edit</button>` : ""}
+                            <button class="edit-btn" onclick="editEmployee(${employee.employeeId})">Edit</button>
                         </td>
 
                         <td>
-                            ${isMyEmployee ? `<button class="delete-btn" onclick="deleteEmployee(${employee.employeeId})">Delete</button>` : ""}
+                            <button class="delete-btn" onclick="deleteEmployee(${employee.employeeId})">Delete</button>
                         </td>
                     </tr>
                 `;
+
                 table.innerHTML += row;
             });
-
         }
 
     } catch (error) {
@@ -235,54 +238,32 @@ async function getEmployee() {
     }
 }
 
+
 //UpdateEmployee – Employee details edit karanawa
+let selectedEmployeeId = null;
 
-async function updateEmployee(employeeId) {
+async function editEmployee(employeeId) {
+    selectedEmployeeId = employeeId;
 
-    const fullName = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const contactNumber = document.getElementById("contact").value.trim();
-    const departmentId = Number(document.getElementById("departmentId").value);
-    const gender = document.getElementById("gender").value;
-    const employeeType = document.getElementById("employeeType").value;
+    const response = await fetch(
+        `https://api.freeprojectapi.com/api/EmployeeLeave/GetEmployeeById?id=${employeeId}`
+    );
 
-    const myHeaders = new Headers();
-    myHeaders.append("Accept", "application/json, text/plain, */*");
-    myHeaders.append("Content-Type", "application/json");
+    const result = await response.json();
 
-    const raw = JSON.stringify({
-        "employeeId": employeeId,
-        "employeeName": fullName,
-        "contactNo": contactNumber,
-        "emailId": email,
-        "deptId": departmentId,
-        "password": "string",
-        "gender": gender,
-        "role": employeeType
-    });
+    console.log("Employee Details:", result);
 
-    const requestOptions = {
-        method: "PUT",
-        headers: myHeaders,
-        body: raw,
-        redirect: "follow"
-    };
+    if (response.ok && result.result === true) {
+        const employee = result.data;
 
-    try {
-        const response = await fetch("https://api.freeprojectapi.com/api/EmployeeLeave/UpdateEmployee", requestOptions);
-        const result = await response.json();
-
-        console.log("Update Response:", result);
-
-        if (response.ok && result.result === true) {
-            alert("Employee Updated Successfully!");
-            getEmployee();
-        } else {
-            alert("Update Failed: " + result.message);
-        }
-
-    } catch (error) {
-        console.error(error);
+        document.getElementById("name").value = employee.employeeName;
+        document.getElementById("email").value = employee.emailId;
+        document.getElementById("contact").value = employee.contactNo;
+        document.getElementById("departmentId").value = employee.deptId;
+        document.getElementById("gender").value = employee.gender;
+        document.getElementById("employeeType").value = employee.role;
+    } else {
+        alert("Employee Details Not Found!");
     }
 }
 
