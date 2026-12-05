@@ -245,6 +245,11 @@ let selectedEmployeeId = null;
 async function editEmployee(employeeId) {
     selectedEmployeeId = employeeId;
 
+    if (selectedEmployeeId === null) {
+        alert("Please select an employee to update!");
+        return;
+    }
+
     const response = await fetch(
         `https://api.freeprojectapi.com/api/EmployeeLeave/GetEmployeeById?id=${employeeId}`
     );
@@ -252,18 +257,22 @@ async function editEmployee(employeeId) {
     const result = await response.json();
 
     console.log("Employee Details:", result);
-
     if (response.ok && result.result === true) {
-        const employee = result.data;
+        alert("Employee Updated Successfully!");
 
-        document.getElementById("name").value = employee.employeeName;
-        document.getElementById("email").value = employee.emailId;
-        document.getElementById("contact").value = employee.contactNo;
-        document.getElementById("departmentId").value = employee.deptId;
-        document.getElementById("gender").value = employee.gender;
-        document.getElementById("employeeType").value = employee.role;
+        selectedEmployeeId = null;
+
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("contact").value = "";
+        document.getElementById("departmentId").value = "";
+        document.getElementById("gender").value = "";
+        document.getElementById("employeeType").value = "";
+
+        getEmployee();
+
     } else {
-        alert("Employee Details Not Found!");
+        alert("Update Failed: " + result.message);
     }
 }
 

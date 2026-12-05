@@ -227,3 +227,26 @@ body {
 .delete-all-btn:hover {
     background-color: #b91c1c;
 }
+.update-btn {
+    gap: 20;
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin: 15px;
+}
+
+.update-btn:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+}
+
+.update-btn:active {
+    transform: scale(0.96);
+}
