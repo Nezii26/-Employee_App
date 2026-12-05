@@ -118,3 +118,112 @@ body {
         padding: 15px;
     }
 }
+
+.employee-list {
+    width: 95%;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.employee-list h2 {
+    color: #1e293b;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.employee-list button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.employee-list button:hover {
+    background-color: #1d4ed8;
+}
+
+.employee-list table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.employee-list thead {
+    background-color: #1e293b;
+    color: white;
+}
+
+.employee-list th {
+    padding: 14px;
+    font-weight: 600;
+}
+
+.employee-list td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+.employee-list tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.employee-list table th,
+.employee-list table td {
+    border: 1px solid #e5e7eb;
+}
+
+@media (max-width: 768px) {
+    .employee-list {
+        overflow-x: auto;
+    }
+
+    .employee-list table {
+        min-width: 650px;
+    }
+}
+.edit-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+.delete-all-btn {
+    background-color: #dc2626;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.delete-all-btn:hover {
+    background-color: #b91c1c;
+}

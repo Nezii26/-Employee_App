@@ -24,10 +24,7 @@
                         <input type="text" placeholder="Full Name" id="name">
                     </div>
 
-                    <div class="input-txt">
-                        <label for="age">Age</label>
-                        <input type="number" placeholder="Age" id="age">
-                    </div>
+
                 </div>
 
                 <div class="input-row">
@@ -45,7 +42,11 @@
                 <div class="input-row">
                     <div class="input-txt">
                         <label for="gender">Gender</label>
-                        <input type="text" placeholder="Gender" id="gender">
+                        <select id="gender" class="form-select">
+                            <option value="">Select Employee Gender</option>
+                            <option value="Intern">Male</option>
+                            <option value="Permanent">Female</option>
+                        </select>
                     </div>
 
                     <div class="input-txt">
@@ -56,20 +57,28 @@
 
                 <div class="input-row">
                     <div class="input-txt">
-                        <label for="departmentId">Department ID</label>
-                        <input type="text" placeholder="Department ID" id="departmentId">
+                        <label for="departmentId">Department</label>
+                        <select id="departmentId" onchange="getDesignations()">
+                            <option value="">Select Department</option>
+                        </select>
                     </div>
 
                     <div class="input-txt">
-                        <label for="designationId">Designation ID</label>
-                        <input type="text" placeholder="Designation ID" id="designationId">
+                        <label for="designationId">Designation</label>
+                        <select id="designation">
+                            <option value="">Select Designation</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="input-row">
                     <div class="input-txt">
                         <label for="employeeType">Employee Type</label>
-                        <input type="text" placeholder="Employee Type" id="employeeType">
+                        <select id="employeeType" class="form-select">
+                            <option value="">Select Employee Type</option>
+                            <option value="Intern">Intern</option>
+                            <option value="Permanent">Permanent</option>
+                        </select>
                     </div>
 
                     <div class="input-txt">
@@ -85,13 +94,43 @@
             </div>
         </div>
     </div>
+    <div class="employee-list">
+        <h2>Employee Details</h2>
 
+        <button onclick="getEmployee()">View Employee</button>
+        <button class="delete-all-btn" onclick="deleteAllMyEmployees()">
+            Delete All My Employees
+        </button>
+        
+
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Role</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+        </table>
+
+    </div>
 
 
 
 
 
     <script src="app.js"></script>
+    <script>
+        getDepartments();
+    </script>
+
 </body>
 
 </html>
